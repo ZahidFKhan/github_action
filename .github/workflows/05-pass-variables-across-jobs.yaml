@@ -8,10 +8,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Producer
+        id: producer
         run:
           echo "value=consumer" >> "$GITHUB_ENV"
     outputs:
-      value : ${{ steps.Producer.outputs.value }}
+      value : ${{ steps.producer.outputs.value }}
 
   consumer-job:
     needs: producer-job

@@ -7,6 +7,6 @@ jobs:
   hello-world:
     runs-on: ubuntu-latest
     steps:
-      - name: Print name of the hello
+      - name: Hello World Execute
         run:
           echo "Hello world"

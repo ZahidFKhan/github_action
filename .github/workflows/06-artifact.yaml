@@ -1,0 +1,30 @@
+name: Artifact Upload and Download.
+on:
+  workflow_dispatch:
+
+jobs:
+  artifact-producer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create artifact file
+        id: producer
+        run:
+          echo "This is my first artifact file" >> artifact.txt
+          echo "Today's date is $(date)" >> artifact.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          path: artifact.txt
+
+  consumer-job:
+    needs: artifact-producer
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v7
+        with:
+          name: artifact.txt
+
+      - name: Cat artifact file
+        run: cat artifact.txt

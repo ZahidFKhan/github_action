@@ -1,4 +1,4 @@
-name: Hello World Workflow
+name: Ordering Jobs Workflow
 
 on:
   workflow_dispatch:

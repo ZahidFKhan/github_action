@@ -5,7 +5,7 @@ on:
 
 jobs:
   hello-world:
-    runs-on: eg-default
+    runs-on: ubuntu-latest
     steps:
       - name: Print name of the hello
         run:

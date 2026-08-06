@@ -8,3 +8,7 @@
 /dataSources.local.xml
 # Editor-based HTTP Client requests
 /httpRequests/
+/github_actions.iml
+/misc.xml
+/modules.xml
+/vcs.xml

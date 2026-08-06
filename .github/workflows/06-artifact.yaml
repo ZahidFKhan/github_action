@@ -6,18 +6,18 @@ jobs:
   artifact-producer:
     runs-on: ubuntu-latest
     steps:
-      - name: Create artifact file
+      - name: Create Artifact File
         id: producer
         run:
           echo "This is my first artifact file" >> artifact.txt
           echo "Today's date is $(date)" >> artifact.txt
 
-      - name: Upload artifact
+      - name: Upload Artifact
         uses: actions/upload-artifact@v7.0.1
         with:
           path: artifact.txt
 
-  consumer-job:
+  artifact-consumer:
     needs: artifact-producer
     runs-on: ubuntu-latest
     steps:

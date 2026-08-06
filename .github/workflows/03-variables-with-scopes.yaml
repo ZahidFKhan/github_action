@@ -1,0 +1,20 @@
+name: Variable Workflow
+
+on:
+  workflow_dispatch:
+env:
+  workflow_name: Variable Print Workflow
+
+jobs:
+  variable_print_job:
+    runs-on: ubuntu-latest
+    env:
+      job_name: Variable Print Job
+    steps:
+      - name: Job 3 Execution
+        env:
+          step_name: Variable Print Step
+        run:
+          echo ${{ env.workflow_name }}
+          echo ${{ env.job_name }}
+          echo ${{ env.step_name }}

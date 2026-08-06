@@ -1,0 +1,20 @@
+name: Pass Variable Across Jobs.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  producer-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Producer
+        run:
+          echo "value=consumer" >> "$GITHUB_ENV"
+
+  consumer-job:
+    needs: producer-job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consumer
+        run:
+          echo "value = ${{ env.value }}"

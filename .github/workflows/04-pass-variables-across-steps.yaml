@@ -1,0 +1,16 @@
+name: Pass Variable Across Steps.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  share-path-variable-across-steps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Producer
+        run:
+          echo "value=consumer" >> "$GITHUB_ENV"
+
+      - name: Consumer
+        run:
+          echo "value = ${{ env.value }}"

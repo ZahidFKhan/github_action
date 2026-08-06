@@ -10,6 +10,8 @@ jobs:
       - name: Producer
         run:
           echo "value=consumer" >> "$GITHUB_ENV"
+    outputs:
+      value : ${{ steps.Producer.outputs.value }}
 
   consumer-job:
     needs: producer-job
@@ -17,4 +19,4 @@ jobs:
     steps:
       - name: Consumer
         run:
-          echo "value = ${{ env.value }}"
+          echo "value = ${{ needs.producer-job.outputs.value }}"

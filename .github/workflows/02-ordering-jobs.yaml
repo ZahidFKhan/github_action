@@ -1,0 +1,28 @@
+name: Hello World Workflow
+
+on:
+  workflow_dispatch:
+
+
+jobs:
+  JOB1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Job 1 Execution
+        run:
+          echo "Job 1 executed successfully."
+
+  JOB2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Job 2 Execution
+        run:
+          echo "Job 2 executed successfully."
+
+  JOB3:
+    needs: [JOB1, JOB2]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Job 3 Execution
+        run:
+          echo "Job 3 executed successfully."

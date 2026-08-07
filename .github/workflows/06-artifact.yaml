@@ -4,7 +4,7 @@ on:
 
 jobs:
   artifact-producer:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - name: Create Artifact File
         id: producer
@@ -20,7 +20,7 @@ jobs:
 
   artifact-consumer:
     needs: artifact-producer
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - name: Download artifact
         uses: actions/download-artifact@v4

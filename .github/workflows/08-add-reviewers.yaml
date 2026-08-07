@@ -9,6 +9,9 @@ jobs:
     permissions:
       pull-requests: write
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Install Github CLI
         id: install-github-cli
         run: sudo apt-get update -qq && sudo apt-get install -y gh

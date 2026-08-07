@@ -11,12 +11,12 @@ jobs:
   actions-cache:
     runs-on: ubuntu-slim
 
-  steps:
-    - name: Trigger Echo
-      run: echo "Hello, running"
+    steps:
+      - name: Trigger Echo
+        run: echo "Hello, running"
 
-    - name: Wait 1 Minute
-      run: sleep 60
+      - name: Wait 1 Minute
+        run: sleep 60
 
-    - name: Verify Success.
-      run: echo "Successful."
+      - name: Verify Success.
+        run: echo "Successful."

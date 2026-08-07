@@ -1,0 +1,29 @@
+name: Add reviewers.
+on:
+  pull_request:
+
+
+jobs:
+  actions-cache:
+    runs-on: ubuntu-slim
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Install Github CLI
+        id: install-github-cli
+        run: sudo apt-get update -qq && sudo apt-get install -y gh
+
+      - name: List the first 2 Open PRs
+        run: gh pr list --limit 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Attempt to add the assignee.
+        run: |
+          gh pr edit ${{ github.event.pull_request.number }} --add-assignee @username
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Verify Success.
+        if: success()
+        run: echo "Successful."

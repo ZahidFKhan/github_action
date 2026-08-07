@@ -1,0 +1,22 @@
+name: Concurrent triggers.
+on:
+  workflow_dispatch:
+
+concurrency:
+  cancel-in-progress: true
+  group: ${{ github.workflow }} - ${{ github.ref }}
+
+
+jobs:
+  actions-cache:
+    runs-on: ubuntu-slim
+
+  steps:
+    - name: Trigger Echo
+      run: echo "Hello, running"
+
+    - name: Wait 1 Minute
+      run: sleep 60
+
+    - name: Verify Success.
+      run: echo "Successful."

@@ -1,4 +1,4 @@
-name: Caching Concepts
+name: Caching Concept
 on:
   workflow_dispatch:
 

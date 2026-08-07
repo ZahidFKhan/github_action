@@ -23,7 +23,7 @@ jobs:
 
       - name: Attempt to add the assignee.
         run: |
-          gh pr edit ${{ github.event.pull_request.number }} --add-assignee @username
+          gh pr edit ${{ github.event.pull_request.number }} --add-assignee "${{ github.event.pull_request.user.login }}"
         env:
           GH_TOKEN: ${{ github.token }}
 

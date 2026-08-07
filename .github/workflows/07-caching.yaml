@@ -1,0 +1,34 @@
+name: Caching Concepts
+on:
+  workflow_dispatch:
+
+jobs:
+  actions-cache:
+    runs-on: ubuntu-slim
+    steps:
+     # ATTEMPT to RESTORE CACHE (MISSES ON FIRST RUN).
+      - name: Restore caching
+        id: demo-cache
+        uses: actions/cache@v4
+        with:
+          path: demo-cache
+          key: demo-cache-v1
+
+      - name: Populate Cache Directory.
+        if: steps.demo-cache.outputs.cache-hit != 'true'
+        run: |
+          echo "Cache miss"
+          mkdir -p demo-cache
+          date> demo-cache/timestamp.txt
+
+      - name: Save Cache
+        if: steps.demo-cache.outputs.cache-hit != 'true'
+        uses: actions/cache@v4
+        with:
+          path: demo-cache
+          key: demo-cache-v1
+
+      - name: verify cache status
+        run: |
+          echo "cache hit:  ${{ steps.demo-cache.outputs.cache-hit }}"
+          cat demo-cache/timestamp.txt

@@ -15,6 +15,7 @@ jobs:
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: artifact.txt
           path: artifact.txt
           if-no-files-found: error

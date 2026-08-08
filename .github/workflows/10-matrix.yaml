@@ -1,0 +1,20 @@
+name: Matrix
+on:
+  workflow_dispatch:
+
+concurrency:
+  cancel-in-progress: true
+  group: ${{ github.workflow }} - ${{ github.ref }}
+
+
+jobs:
+  actions-cache:
+    runs-on: ubuntu-slim
+    strategy:
+      matrix:
+        operating_system: [ Windows , Ubuntu ]
+        versions: [ 10 , 11  ]
+
+    steps:
+      - name: Trigger Echo
+        run: echo "Hello, running on ${{matrix.operating_system}} with version ${{ matrix.versions }}"

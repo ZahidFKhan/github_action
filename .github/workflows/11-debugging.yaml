@@ -1,4 +1,4 @@
-name: Matrix
+name: Debugging using SSH
 on:
   workflow_dispatch:
 

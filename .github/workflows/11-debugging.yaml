@@ -1,0 +1,28 @@
+name: Matrix
+on:
+  workflow_dispatch:
+
+concurrency:
+  cancel-in-progress: true
+  group: ${{ github.workflow }} - ${{ github.ref }}
+
+
+jobs:
+  fail-with-breakpoints:
+    runs-on: ubuntu-slim
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Fail
+        run: |
+          echo "::error Purposefully failed the job"; exit 1;
+
+      - name: Breakpoint if Failed
+        if: failure()
+        uses: namespace/breakpoint-action@v0
+        with:
+          duration: 30s
+          authorized-users: jack123
+

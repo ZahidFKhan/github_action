@@ -21,7 +21,7 @@ jobs:
 
       - name: Breakpoint if Failed
         if: failure()
-        uses: namespace/breakpoint-action@v0
+        uses: namespacelabs/breakpoint-action@v0
         with:
           duration: 30s
           authorized-users: jack123
